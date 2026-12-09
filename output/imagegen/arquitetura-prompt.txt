@@ -1,0 +1,25 @@
+Ferramenta: image_gen integrada (geração e edição).
+
+Prompt de geração:
+Use case: infographic-diagram
+Create a polished Portuguese presentation infographic, landscape 16:9, high resolution, for introducing the actual architecture of a small educational .NET repository to a software team. Crisp flat editorial diagram, light background, navy typography, teal normal arrows and coral dashed violation arrows, generous whitespace, very legible text. No decorative database or cloud, no invented services.
+Title: "Arquitetura do exemplo • ArchUnitNET"
+Subtitle: "API de chamados com violações intencionais para demonstrar testes arquiteturais"
+Main left two thirds: architecture diagram of four technical layers. Top card "Apresentação" with "TicketsController" and "POST /tickets • GET /tickets". Middle large "Aplicação" card contains two separate module boxes: "Tickets" / "TicketHandler" with small coral badge "1 • Nome deveria terminar em Service"; and "Notifications" / "NotificationService" / "Apenas produz uma mensagem". Lower row two separate cards: "Domínio" / "Ticket" / "Identificador e título", and "Infraestrutura" / "TicketRepository • memória" / "TicketTitleFormatter • normaliza título".
+Draw normal teal directed arrows: controller to TicketHandler labeled "criar"; TicketHandler to Ticket domain labeled "instanciar"; TicketHandler to TicketRepository infra labeled "salvar". Draw coral dashed violation arrows with clear heads: controller directly to infra labeled "3 • listar diretamente"; domain to infra labeled "2 • normalizar título"; TicketHandler to NotificationService inside application labeled "4 e 5 • dependência entre módulos". Route arrows cleanly with no text overlap. These arrows illustrate main code interactions, not an exhaustive assembly dependency graph.
+Right third: heading "O que os testes revelam". Two stacked comparison cards:
+"Sem testes arquiteturais" / "4 testes unitários passam"
+"Com testes arquiteturais" / "4 testes unitários passam" / "5 testes arquiteturais falham" / "Falhas esperadas nesta demonstração"
+Below compact numbered list under "Regras verificadas":
+"1  Nomenclatura dos serviços"
+"2  Domínio sem dependência de Infra"
+"3  Controllers sem acesso a repositórios"
+"4  Isolamento entre módulos"
+"5  Aderência ao diagrama PlantUML"
+Footer statement "Mesmo código funcional nas duas versões. A segunda adiciona ArchUnitNET + xUnit."
+Small legend: teal line "Interação principal"; coral dashed line "Violação intencional".
+Small note: "Persistência em memória • Sem banco de dados • Sem envio real de notificações".
+Preserve all architecture facts and arrow directions. Output a finished slide-ready image, no device mockup or outer frame.
+
+Prompt de edição final:
+Edit this architecture infographic preserving all text, styling, cards and other arrows exactly. Fix ONLY the red dashed arrow labeled '3 • listar diretamente'. It must start at TicketsController and run to the Infraestrutura card without touching, entering, pointing at, or passing behind the Notifications / NotificationService box. Route it along the far right edge of the left architecture panel (x around 1105), outside the Notifications box, then turn left into the right side of the Infraestrutura card. Remove the existing red arrowhead touching the top of Notifications and remove the old dashed segment below Notifications. Have exactly one arrowhead on this controller-to-infrastructure path, at Infraestrutura. NotificationService has NO outgoing arrows. Keep the red horizontal TicketHandler-to-NotificationService arrow unchanged. All other content unchanged.

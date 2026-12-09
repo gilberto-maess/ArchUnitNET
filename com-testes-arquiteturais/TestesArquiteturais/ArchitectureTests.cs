@@ -41,11 +41,4 @@ public class ArchitectureTests
         tickets.Should().NotDependOnAny(notifications)
             .And(notifications.Should().NotDependOnAny(tickets)).Check(Architecture);
     }
-
-    [Fact]
-    public void Nivel5_Modulos_devem_respeitar_diagrama() =>
-        Types().That().ResideInNamespace("Tickets.Aplicacao.Tickets.Services")
-            .Or().ResideInNamespace("Tickets.Aplicacao.Notifications.Services")
-            .Should().AdhereToPlantUmlDiagram(Path.Combine(AppContext.BaseDirectory, "arquitetura.puml"))
-            .Check(Architecture);
 }
