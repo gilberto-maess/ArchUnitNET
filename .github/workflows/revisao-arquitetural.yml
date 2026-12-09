@@ -1,0 +1,64 @@
+name: Revisão arquitetural
+
+on:
+  pull_request:
+    paths:
+      - 'sem-testes-arquiteturais/**'
+      - '.github/workflows/revisao-arquitetural.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  revisao:
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Preparar instruções da revisão
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import tomllib
+          from pathlib import Path
+
+          agent_path = Path(
+              "sem-testes-arquiteturais/.codex/agents/architecture-reviewer.toml"
+          )
+          with agent_path.open("rb") as file:
+              instructions = tomllib.load(file)["developer_instructions"]
+
+          base = os.environ["BASE_SHA"]
+          task = (
+              f"\n\nEm sem-testes-arquiteturais, use `git diff {base}...HEAD -- .` "
+              "para identificar as mudanças do PR. Aplique as quatro regras da demo. "
+              "Destaque violações introduzidas ou agravadas pelo PR e identifique "
+              "violações preexistentes como contexto. Entregue o parecer em Markdown."
+          )
+          Path(".architecture-review-prompt.md").write_text(
+              instructions + task, encoding="utf-8"
+          )
+          PY
+
+      - name: Revisar com o Codex
+        id: reviewer
+        uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          working-directory: sem-testes-arquiteturais
+          permission-profile: ':read-only'
+          prompt-file: .architecture-review-prompt.md
+
+      - name: Publicar parecer no resumo da execução
+        env:
+          REVIEW: ${{ steps.reviewer.outputs.final-message }}
+        run: printf '%s\n' "$REVIEW" >> "$GITHUB_STEP_SUMMARY"

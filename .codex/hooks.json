@@ -1,0 +1,38 @@
+{
+  "description": "Revisão arquitetural ao concluir alterações na demo de chamados.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/sem-testes-arquiteturais/.codex/hooks/architecture_review.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/sem-testes-arquiteturais/.codex/hooks/architecture_review.py\"",
+            "timeout": 10,
+            "statusMessage": "Verificando alterações em sem-testes-arquiteturais"
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/sem-testes-arquiteturais/.codex/hooks/architecture_review.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

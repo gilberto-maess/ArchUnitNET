@@ -1,0 +1,10 @@
+Ferramenta: image_gen integrada.
+
+Create a clean Portuguese software architecture diagram, landscape 16:9 presentation image. Light white background, crisp flat design, generous whitespace, navy typography, softly tinted rounded rectangular cards, matching a professional architecture presentation.
+Show ONLY four architectural layers, each a large horizontal card stacked vertically, with one simple relevant navy outline icon at left and one large Portuguese label:
+"Apresentação" (pale blue card, browser window outline icon)
+"Aplicação" (pale teal card, gear icon)
+"Domínio" (pale lavender card, cube outline icon)
+"Infraestrutura" (pale cream card, server outline icon)
+All cards equal width, centered, evenly spaced, occupying most of canvas with comfortable outer margins. Typography very legible, elegant, consistent.
+These four labels must be the ONLY text in the entire image. No title, subtitle, footer, legend, annotations, comments, class names, tests, violations, badges, arrows, or connectors. No additional components. This is a simplified view of the four technical layers of a .NET tickets application. Finished presentation graphic, not a device mockup.

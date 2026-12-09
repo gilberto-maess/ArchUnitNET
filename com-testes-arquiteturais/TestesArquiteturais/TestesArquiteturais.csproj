@@ -13,7 +13,4 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" PrivateAssets="all" />
     <PackageReference Include="TngTech.ArchUnitNET.xUnit" Version="0.13.5" />
   </ItemGroup>
-  <ItemGroup>
-    <None Include="../arquitetura.puml" Link="arquitetura.puml" CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
 </Project>

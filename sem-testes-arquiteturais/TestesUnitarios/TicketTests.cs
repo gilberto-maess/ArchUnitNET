@@ -28,7 +28,8 @@ public class TicketTests
     public void Listar_retorna_chamados_armazenados()
     {
         var repository = new TicketRepository();
-        var controller = new TicketsController(new TicketHandler(repository, new NotificationService()), repository);
+        var controller = new TicketsController(
+            new TicketHandler(repository, new NotificationService()), repository, new TicketCounter(repository));
         Assert.Empty(controller.List());
         var ticket = controller.Create(new CreateTicketRequest("Falha de acesso"));
         Assert.Single(controller.List());

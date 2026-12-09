@@ -10,7 +10,7 @@ public class TicketHandler(TicketRepository repository, NotificationService noti
     {
         var ticket = new Ticket(title);
         repository.Save(ticket.Id, ticket.Title);
-        // Violações 4 e 5: Tickets acessa Notifications diretamente, contra a regra e o diagrama.
+        // Violação 4: Tickets acessa Notifications diretamente, contra a regra de isolamento entre módulos.
         notifications.Notify(ticket.Title);
         return ticket;
     }
